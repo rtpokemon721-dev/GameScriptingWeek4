@@ -1,0 +1,89 @@
+--#1
+--Get user input as a string;
+print("Input a string");
+local userInput = io.read();
+--make all letters uppercase and print
+print(string.upper(userInput));
+
+--#2
+--Ask the user for two numbers, add them together, and print the result
+print("input 2 numbers");
+local numberOne = tonumber(io.read());
+if (type(numberOne)) ~= "number" then
+    print ("that is not a number try again")
+    numberOne = io.read();
+end
+
+local numberTwo = tonumber(io.read());
+if (type(numberTwo)) ~= "number" then
+    print ("that is not a number try again")
+    numberTwo = io.read();
+end
+
+local total = numberOne + numberTwo;
+print("Total is " .. total);
+
+--#3
+--Get an unknown amout of numbers from the user and add them together, print out the result
+--while.......do
+--(code)
+--end
+
+local num = 0;
+local continue = 'Y';
+
+while (continue ~= 'N') do
+    print("Enter a number to add")
+    num = num + tonumber(io.read())
+    if (type(num)) ~= "number" then
+        print ("that is not a number try again")
+        num = num + io.read();
+    end
+    print("Current number: " .. num)
+    print("Would you like to continue? Y/N")
+    continue = string.upper(io.read())
+end
+print("Program ended, the final number is: " .. num)
+
+
+--#4
+--Have the user define a maximum whole number, print out a random number between 0 and their number.
+--Allow the user to play again or quit.
+
+local min = 0;
+local max = 0;
+local continue = 'y';
+math.randomseed(os.time())
+
+while (continue ~= 'N') do
+    print("Enter the maximum value")
+    max = tonumber(io.read());
+    if (type(max)) ~= "number" then
+        print ("that is not a number try again")
+        max = io.read();
+    end
+    print(math.random(min, max))
+    print("Would you like to continue? Y/N")
+    continue = string.upper(io.read())
+end
+
+
+--#5
+-- Get a random number. If the number is even print “RIGHT”, if it’s odd, print “LEFT”.
+-- Do this ten times. Print out how many times it was “LEFT” and how many times it was “RIGHT”.
+math.randomseed(os.time())
+local totalLeft = 0
+local totalRight = 0
+
+for x = 1, 10 do
+    local randomNum = math.random(1, 100)
+    if randomNum % 2 == 0 then
+        print("RIGHT")
+        totalRight = totalRight + 1
+    else
+        print("LEFT")
+        totalLeft = totalLeft + 1
+    end
+end
+print("Total time RIGHT was printed is: " .. totalRight)
+print("Total time LEFT was printed is: " .. totalLeft)
